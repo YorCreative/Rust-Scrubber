@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/rust-scrubber",
+    "crates/rust-scrubber-cli",
+    "crates/rust-scrubber-laravel",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+repository = "https://github.com/YorCreative/Rust-Scrubber"
+keywords = ["scrubber", "redaction", "logging", "secrets", "pii"]

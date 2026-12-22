@@ -1,0 +1,330 @@
+{
+    "generated_from": "YorCreative/Laravel-Scrubber v3.10.0-dirty",
+    "cases": [
+        {
+            "pattern": "AmericanExpressCreditCard",
+            "input": "378282246310005",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "AmericanExpressCreditCard",
+            "input": "card 34123456789012345\n",
+            "expected": "card **redacted**\n"
+        },
+        {
+            "pattern": "AmericanExpressCreditCard",
+            "input": "34123456789012345\nmore",
+            "expected": "34123456789012345\nmore"
+        },
+        {
+            "pattern": "AnthropicApiKey",
+            "input": "sk-ant-api03-Kq7ZmR4tV2wXbN9yLcE6dPfGhJ1sAuI3oB5rT8yUqMxVnCgKlDeShFa-QwErTyU",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "AnthropicApiKey",
+            "input": "xsk-ant-api03-Kq7ZmR4tV2wXbN9yLcE6dPfGh",
+            "expected": "xsk-ant-api03-Kq7ZmR4tV2wXbN9yLcE6dPfGh"
+        },
+        {
+            "pattern": "AnthropicApiKey",
+            "input": "=sk-ant-api03-Kq7ZmR4tV2wXbN9yLcE6dPfGh",
+            "expected": "=**redacted**"
+        },
+        {
+            "pattern": "AuthorizationBasic",
+            "input": "basic f9Iu+YwMiJEsQu/vBHlbUNZRkN/ihdB1sNTU",
+            "expected": "basic **redacted**"
+        },
+        {
+            "pattern": "AuthorizationBasic",
+            "input": "basic basic x",
+            "expected": "basic **redacted** **redacted**"
+        },
+        {
+            "pattern": "AuthorizationBearer",
+            "input": "bearer YUzqdOgX_PXwGw7jkY1SVOEwEDDOkfKD3sAPGMKFN2smuVg9w_B9-/wQQl=UG_5_Pz56kLfMCnPXoY+10tS9JO5Sw8B0ho65",
+            "expected": "bearer **redacted**"
+        },
+        {
+            "pattern": "AuthorizationBearer",
+            "input": "bearer bearer abc",
+            "expected": "bearer **redacted** **redacted**"
+        },
+        {
+            "pattern": "AuthorizationBearer",
+            "input": "Authorization: Bearer abc.def",
+            "expected": "Authorization: Bearer **redacted**"
+        },
+        {
+            "pattern": "AwsAccessKey",
+            "input": "AKIAB1VCNS1Q2EDZD6QZ",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "DiscoverCreditCard",
+            "input": "6011111111111117",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "DiscoverCreditCard",
+            "input": "card 34123456789012345\n",
+            "expected": "card **redacted**\n"
+        },
+        {
+            "pattern": "DiscoverCreditCard",
+            "input": "34123456789012345\nmore",
+            "expected": "34123456789012345\nmore"
+        },
+        {
+            "pattern": "EmailAddress",
+            "input": "johndoe321@example.associates",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "EmailAddress",
+            "input": "John.Doe@Example.COM",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "FacebookAccessToken",
+            "input": "EAACEdEose0cBAdSAIzs2npcdqDa3vThXNiQx5JVD15rGwW",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "Firebase",
+            "input": "AAAAF6Xc3h_:qZ-O6KwdYHmyBII1b7Z0PJ2fhqFnLyOFSXvKUX6c1YnkoubNl8r4cX0WomlWL_3qcGu6zac_B0FjS_GicJepjBs4_zwJ4-R5m3Z7dQKbrjEV-Mqt14jMSpd7pwxJbHyL5ayaLoQmxC9O",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "GithubAccessToken",
+            "input": "IfYjoQdbgSjndNfSYPRgaoHW9xfciBFVKKEW0F0Ng3PlqnwbB7T5CPv0ZoGqvZiujNqAIFgDAPRv22mQT_1CtHzrGQw:3YrJjzavd8GzK5LV1vqB-0hIXFP6fbCz4CK5WXrD3upteA6v3UEqryvAOO_Mn3_cY6drhYAHQxRZM0WT6A476dTIJ7tb_uWkyFr@github.com",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "GithubPersonalAccessToken",
+            "input": "ghp_EXAMPLENOTAREALTOKEN0000000000000000",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "GithubPersonalAccessToken",
+            "input": "aghp_EXAMPLENOTAREALTOKEN0000000000000000",
+            "expected": "aghp_EXAMPLENOTAREALTOKEN0000000000000000"
+        },
+        {
+            "pattern": "GoogleApi",
+            "input": "AIzaCgSRDNaBj-GJEs7dUJm-5Hro7hhicAkVTya",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "GoogleCaptcha",
+            "input": "6L-7sFQU_mgT_Rall6yDGpO5jzzg1oc9usCvScU6",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "GoogleCaptcha",
+            "input": "6abcdefghijklmnopqrstuvwxyz0123456789ABC\n",
+            "expected": "**redacted**\n"
+        },
+        {
+            "pattern": "GoogleCaptcha",
+            "input": "6abcdefghijklmnopqrstuvwxyz0123456789ABC\nmore",
+            "expected": "6abcdefghijklmnopqrstuvwxyz0123456789ABC\nmore"
+        },
+        {
+            "pattern": "GoogleOauth",
+            "input": "ya29.EZfHX1INB-Z1gYMig_e7jG5n1p3a8aodX",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "HerokuApiKey",
+            "input": "82D1FB27-CB69-BB42-daDf-B6EbFf0f7Bef",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "Iban",
+            "input": "GB00TEST00000000000000",
+            "expected": "********************"
+        },
+        {
+            "pattern": "IpAddressV4",
+            "input": "192.168.0.1",
+            "expected": "***.***.***.***"
+        },
+        {
+            "pattern": "IpAddressV6",
+            "input": "2001:0db8:85a3:0000:0000:8a2e:0370:7334",
+            "expected": "****:****:****:****:****:****:****:****"
+        },
+        {
+            "pattern": "JsonWebToken",
+            "input": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "MailgunApiKey",
+            "input": "key-XIvJaxdKlIynScWweyN5f2bqhwkixHQR",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "MasterCardCreditCard",
+            "input": "5555555555554444",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "MasterCardCreditCard",
+            "input": "card 34123456789012345\n",
+            "expected": "card **redacted**\n"
+        },
+        {
+            "pattern": "MasterCardCreditCard",
+            "input": "34123456789012345\nmore",
+            "expected": "34123456789012345\nmore"
+        },
+        {
+            "pattern": "OpenAiApiKey",
+            "input": "sk-proj-9TjLmQ0aXbR2vN6wYcE4dPfGhK1sZuA7oI3rB5tW8yUqMxVnCgJlDeSh",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "OpenAiApiKey",
+            "input": "key_sk-proj-9TjLmQ0aXbR2vN6wYcE4dPf",
+            "expected": "key_sk-proj-9TjLmQ0aXbR2vN6wYcE4dPf"
+        },
+        {
+            "pattern": "PgpPrivateBlock",
+            "input": "-----BEGIN PGP PRIVATE KEY BLOCK-----\nComment: Alice's OpenPGP Transferable Secret Key\nComment: https://www.ietf.org/id/draft-bre-openpgp-samples-01.html\n\nlFgEXEcE6RYJKwYBBAHaRw8BAQdArjWwk3FAqyiFbFBKT4TzXcVBqPTB3gmzlC/U\nb7O1u10AAP9XBeW6lzGOLx7zHH9AsUDUTb2pggYGMzd0P3ulJ2AfvQ4RtCZBbGlj\nZSBMb3ZlbGFjZSA8YWxpY2VAb3BlbnBncC5leGFtcGxlPoiQBBMWCAA4AhsDBQsJ\nCAcCBhUKCQgLAgQWAgMBAh4BAheAFiEE64W7X6M6deFelE5j8jFVDE9H444FAl2l\nnzoACgkQ8jFVDE9H447pKwD6A5xwUqIDprBzrHfahrImaYEZzncqb25vkLV2arYf\na78A/R3AwtLQvjxwLDuzk4dUtUwvUYibL2sAHwj2kGaHnfICnF0EXEcE6RIKKwYB\nBAGXVQEFAQEHQEL/BiGtq0k84Km1wqQw2DIikVYrQrMttN8d7BPfnr4iAwEIBwAA\n/3/xFPG6U17rhTuq+07gmEvaFYKfxRB6sgAYiW6TMTpQEK6IeAQYFggAIBYhBOuF\nu1+jOnXhXpROY/IxVQxPR+OOBQJcRwTpAhsMAAoJEPIxVQxPR+OOWdABAMUdSzpM\nhzGs1O0RkWNQWbUzQ8nUOeD9wNbjE3zR+yfRAQDbYqvtWQKN4AQLTxVJN5X5AWyb\nPnn+We1aTBhaGa86AQ==\n=n8OM\n-----END PGP PRIVATE KEY BLOCK-----",
+            "expected": "-----BEGIN PGP PRIVATE KEY BLOCK-----**redacted**-----"
+        },
+        {
+            "pattern": "PhoneNumber",
+            "input": "+1 (555) 000-0000",
+            "expected": "(***) ***-****"
+        },
+        {
+            "pattern": "PhoneNumber",
+            "input": "٥٥٥-١٢٣-٤٥٦٧",
+            "expected": "٥٥٥-١٢٣-٤٥٦٧"
+        },
+        {
+            "pattern": "RsaPrivateKey",
+            "input": "-----BEGIN RSA PRIVATE KEY-----\nMIICWgIBAAKBgHvacpChvJ0Z/3rmMvH8+qxXOsPGXfi7WEz3LyhJq7G50fMyEi58\nC1XFLeSVyAxtpe7M68xICbUV6uGB2YQNkjSMHSdWn+TAbypMH1/KkGTf1ZGZ15Bb\nlYQmnV7ihIVba8PgjP/S9pt399fXGFCQtl2rTxWiZOku8VctV2CnWzV7AgMBAAEC\ngYBFLzyqAD79PyWQgIDa3mck2EFSVT/vDq//pmCoT6biS5u1DzZK0y39xnyhYO3z\ny1hSshPR9De/+TNQrxlTg8U0XVIwULO1m0MDNPDktZWFJ1ryaLaWO95k8hqQ68Gv\n0ZToeq9FCXcACUDzHhPyuRZ4fZdikltvj+KxgmjVJ5PJYQJBANPbS0KJegHBXOVd\noohaEJ2ancAulUf6kx03WXwl/MUzOdvPB8KJCP8DVUOgTUkmSQ5B+piy1pUiNkr1\ncP9EnisCQQCVqPF9wX56kIby+BNvTOA08Xd4rT8rYF0w7OJmCU7dwJV9Vb425viP\nDzvoDa5zDojY/pZfOYRfJs027F52Pm3xAkBc2cjDUaNyb3+6Wu5oGikcGe63kvME\nR/MAJAkJG1EMUKY0CymYfhy+P4S4DeKxg6ETKaGeGQto80SeV7H9fuJfAkBJ0vSM\n3A3P18s5vzWXCYzvkM0mMg+fDgHqSG/FdYH50S3sjYcu/fBOYW1jopwTFXBb2fnD\nL1Qku7cvCJnwKguBAkA9oUUEMC2CaFrKskFRWQPjkzy82oOWdYP8pwDsHLy+33tk\n6EgPsdWHTOuCih7cpgpn4EvtJPbV5k1OzNv5WAs7\n-----END RSA PRIVATE KEY-----",
+            "expected": "-----BEGIN RSA PRIVATE KEY-----**redacted**-----"
+        },
+        {
+            "pattern": "RsaPrivateKey",
+            "input": "pre -----BEGIN RSA PRIVATE KEY-----\nMIIabc\n-----END RSA PRIVATE KEY----- post",
+            "expected": "pre -----BEGIN RSA PRIVATE KEY-----**redacted**----- post"
+        },
+        {
+            "pattern": "SlackToken",
+            "input": "xoxs-EO1ri9VFw3a0Ok4Bf769hR92zyVSef0JEZ5PDoEbCs7",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "SocialSecurityNumber",
+            "input": "123-45-6789",
+            "expected": "***-**-****"
+        },
+        {
+            "pattern": "SocialSecurityNumber",
+            "input": "000-12-3456",
+            "expected": "000-12-3456"
+        },
+        {
+            "pattern": "SocialSecurityNumber",
+            "input": "666-12-3456",
+            "expected": "666-12-3456"
+        },
+        {
+            "pattern": "SocialSecurityNumber",
+            "input": "900-12-3456",
+            "expected": "900-12-3456"
+        },
+        {
+            "pattern": "SocialSecurityNumber",
+            "input": "123-00-4567",
+            "expected": "123-00-4567"
+        },
+        {
+            "pattern": "SocialSecurityNumber",
+            "input": "123-45-0000",
+            "expected": "123-45-0000"
+        },
+        {
+            "pattern": "SocialSecurityNumber",
+            "input": "123 45 6789",
+            "expected": "***-**-****"
+        },
+        {
+            "pattern": "SocialSecurityNumber",
+            "input": "123456789",
+            "expected": "***-**-****"
+        },
+        {
+            "pattern": "SshDcPrivateKey",
+            "input": "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIKEubpBiHkZQYlORbCy8gGTz8tzrWsjBJA6GfFCrQ98coAoGCCqGSM49\nAwEHoUQDQgAEOr6rMmRRNKuZuwws/hWwFTM6ECEEaJGGARCJUO4UfoURl8b4JThG\nt8VDFKeR2i+ZxE+xh/wTBaJ/zvtSqZiNnQ==\n-----END EC PRIVATE KEY-----",
+            "expected": "-----BEGIN EC PRIVATE KEY-----**redacted**-----"
+        },
+        {
+            "pattern": "SshDsaPrivateKey",
+            "input": "-----BEGIN PRIVATE KEY-----\nMIIBTAIBADCCASwGByqGSM44BAEwggEfAoGBAJ4vZpJ9H6iJR/UU1gJbHTR6in8o\na4vX1Vdvj/V53Q1U2lS0VdkAZyZQiWfO9QTO5oM0Y4S7DtTX3UIiuSuKVWMD55pi\nWuTgDemf4ZsVAdxcQ6RKCYSwiO0o3O+7RwX2aEzb/KaMqphoHtwRPWhxp5Mbz9kz\nDD9T+xQAzsfsuhGVAhUA1kA8zoR9/NuIDs07OdP76UX3UnkCgYEAmB2kVCBqooud\nn/zU0dFeXY8RD2OoobKbvdnFeyl8qG3BskLp+1qzHEVT9zI8+6DmJnSxcxyjuT+/\nZO1JnUSX9GNPfWwA4khntera6cLe8qm3fJiWRdsen5XZFFYqvj8A6e5x6qdVCehL\nGc1ZLn0ewTtLDYYpTM/QqFYI7XxKDaEEFwIVAJI+/0a+OZzLkhusqYQatAuGgAvH\n-----END PRIVATE KEY-----",
+            "expected": "-----BEGIN PRIVATE KEY-----**redacted**-----"
+        },
+        {
+            "pattern": "StripeSecretKey",
+            "input": "sk_live_EXAMPLENOTAREAL01",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "StripeSecretKey",
+            "input": "xsk_live_EXAMPLENOTAREAL01",
+            "expected": "xsk_live_EXAMPLENOTAREAL01"
+        },
+        {
+            "pattern": "StripeSecretKey",
+            "input": " rk_test_EXAMPLENOTAREAL01",
+            "expected": " **redacted**"
+        },
+        {
+            "pattern": "TroyCreditCard",
+            "input": "9792020000300001",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "TwilioAccountSid",
+            "input": "ACTdJJSNGdZ5aqJL4V6KGlfYQe7w-9TV5O",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "TwilioApiKey",
+            "input": "SKd7fFD6A5CBdde85eCf76B69EE9de6cCa",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "TwilioAppSid",
+            "input": "APrNR8EQ0O8QYoWu2RuIS0X1S1ngjNI7s9",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "VisaCreditCard",
+            "input": "4242424242424242",
+            "expected": "**redacted**"
+        },
+        {
+            "pattern": "VisaCreditCard",
+            "input": "34123456789012345\n",
+            "expected": "**redacted**\n"
+        },
+        {
+            "pattern": "VisaCreditCard",
+            "input": "x 37 1234 5678 9012 34\n",
+            "expected": "x 37 1234 5678 9012 34\n"
+        },
+        {
+            "pattern": "VisaCreditCard",
+            "input": "34123456789012345\nmore",
+            "expected": "3**redacted**\nmore"
+        }
+    ]
+}

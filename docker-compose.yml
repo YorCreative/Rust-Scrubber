@@ -1,0 +1,26 @@
+services:
+    #Rust Service
+    rust-scrubber:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        container_name: rust-scrubber
+        tty: true
+        environment:
+            SERVICE_NAME: rust-scrubber
+            SERVICE_TAGS: dev
+        working_dir: /workspace
+        volumes:
+            - .:/workspace
+            - cargo-registry:/usr/local/cargo/registry
+            - target:/workspace/target
+        networks:
+            - yorcreative
+
+networks:
+    yorcreative:
+        driver: bridge
+
+volumes:
+    cargo-registry:
+    target:

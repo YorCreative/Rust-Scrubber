@@ -1,0 +1,67 @@
+[package]
+name = "scrubber"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords.workspace = true
+description = "Scrub secrets and sensitive data from Rust logs, text, and structured values"
+categories = ["text-processing", "development-tools::debugging"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+regex = "1"
+aho-corasick = "1"
+memchr = "2"
+unicode-normalization = "0.1"
+zeroize = "1"
+serde_json = { version = "1", optional = true }
+tracing-subscriber = { version = "0.3", optional = true, default-features = false, features = ["fmt"] }
+tracing-core = { version = "0.1", optional = true, default-features = false }
+log = { version = "0.4", optional = true, default-features = false, features = ["std"] }
+indexmap = { version = "2", optional = true, features = ["serde"] }
+# Blocking HTTP for the secret providers: rustls with the OS trust store, no
+# bundled roots, no native-tls.
+#
+# ureq and rustls below must be bumped together. We hand ureq a rustls
+# CryptoProvider through TlsConfigBuilder::unversioned_rustls_crypto_provider,
+# which ureq keeps outside semver: a ureq minor release may move to a new
+# rustls minor, and our provider type would then no longer match. So ureq is
+# held to the minor tested here (3.6, on rustls 0.23); raise both at once.
+ureq = { version = "~3.6", optional = true, default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+# The crypto provider for ureq's rustls, chosen explicitly: aws-lc-rs, with
+# post-quantum key exchange preferred. Must be the rustls minor ureq uses.
+rustls = { version = "0.23", optional = true, default-features = false, features = ["aws_lc_rs", "prefer-post-quantum"] }
+base64 = { version = "0.23", optional = true }
+
+[features]
+default = []
+json = ["dep:serde_json"]
+preserve_order = ["json", "serde_json/preserve_order"]
+tracing = ["json", "dep:tracing-subscriber", "dep:tracing-core"]
+log = ["dep:log"]
+secrets = ["json", "dep:indexmap", "serde_json/raw_value"]
+gitlab = ["secrets", "dep:ureq", "dep:rustls"]
+vault = ["secrets", "dep:ureq", "dep:rustls"]
+azure = ["secrets", "dep:ureq", "dep:rustls"]
+gcp = ["secrets", "dep:ureq", "dep:rustls", "dep:base64"]
+
+[dev-dependencies]
+proptest = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "json", "ansi"] }
+tracing-log = { version = "0.2", default-features = false, features = ["log-tracer", "std"] }
+# 0.6.5 uses let-chains, which need Rust 1.88.
+wiremock = "=0.6.4"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+[[bench]]
+name = "scrub"
+harness = false
+required-features = ["json"]

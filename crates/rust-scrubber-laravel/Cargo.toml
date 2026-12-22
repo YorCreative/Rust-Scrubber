@@ -1,0 +1,31 @@
+[package]
+name = "scrubber-laravel"
+version.workspace = true
+edition.workspace = true
+# laravel-rust needs this version. The other crates stay on the workspace's.
+rust-version = "1.99"
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "Scrub secrets and personal data from the log channels of a Laravel for Rust application"
+keywords = ["laravel", "logging", "redaction", "scrubber", "secrets"]
+categories = ["development-tools::debugging", "text-processing"]
+
+[dependencies]
+laravel-rust = { version = "0.4.0", default-features = false }
+scrubber = { version = "1.0.0", path = "../rust-scrubber", features = ["tracing", "secrets"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tracing = "0.1"
+tracing-appender = "0.2"
+tracing-log = { version = "0.2", default-features = false }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+[dev-dependencies]
+log = "0.4"
+tempfile = "3"
+
+# A small application for tests/logs.rs, which runs it as a process of its own:
+# a logger can be installed only once per process.
+[[example]]
+name = "scrubbed-app"
+path = "tests/fixtures/app.rs"

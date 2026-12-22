@@ -1,0 +1,24 @@
+[package]
+name = "scrubber-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords.workspace = true
+description = "Command-line filter for scrubbing secrets and sensitive data from stdin"
+categories = ["command-line-utilities", "text-processing"]
+
+[[bin]]
+name = "scrubber"
+path = "src/main.rs"
+doc = false
+
+[dependencies]
+scrubber = { version = "1.0.0", path = "../rust-scrubber" }
+lexopt = "0.3"
+
+[dev-dependencies]
+tracing = "0.1"
+tracing-subscriber = "0.3"

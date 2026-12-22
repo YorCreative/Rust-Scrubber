@@ -1,0 +1,212 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fmt:
+    name: Format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: stable
+          components: rustfmt
+
+      - name: Check formatting
+        run: cargo fmt --all --check
+
+  clippy:
+    name: Clippy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: stable
+          components: clippy
+
+      - name: Run clippy
+        run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+
+  test:
+    name: Test (stable)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: stable
+
+      - name: Run tests with the default features
+        run: cargo test --locked --workspace
+
+      - name: Run tests with all features
+        run: cargo test --locked --workspace --all-features
+
+      # --all-features turns on preserve_order; also test the default map.
+      - name: Run library tests without preserve_order
+        run: cargo test --locked -p scrubber --features json,tracing,log
+
+      - name: Check public API documentation
+        env:
+          RUSTDOCFLAGS: -D warnings -D missing_docs
+        run: cargo doc --locked --workspace --all-features --no-deps
+
+      - name: Exercise benchmark correctness assertions
+        run: cargo test --locked -p scrubber --features json --bench scrub
+
+      - name: Verify release version and packaged crates
+        shell: bash
+        run: |
+          metadata=$(cargo metadata --locked --no-deps --format-version 1)
+          version=$(jq -er '.packages[] | select(.name == "scrubber") | .version' <<< "$metadata")
+          if ! jq -e --arg version "$version" 'all(.packages[]; .version == $version)' <<< "$metadata" >/dev/null; then
+            echo "::error::All workspace crates must use version $version"
+            exit 1
+          fi
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Release tag must match v$version"
+            exit 1
+          fi
+
+          # Isolate Cargo's temporary registry from earlier builds of this version.
+          build=$(mktemp -d)
+          cargo package --locked -p scrubber -p scrubber-cli -p scrubber-laravel --target-dir "$build"
+          digest=$(sha256sum "$build/package/scrubber-$version.crate" | cut -d' ' -f1)
+          grep -Fx "checksum = \"$digest\"" "$build/package/scrubber-cli-$version/Cargo.lock"
+          grep -Fx "checksum = \"$digest\"" "$build/package/scrubber-laravel-$version/Cargo.lock"
+          cli="$build/debug/scrubber"
+          test "$("$cli" --version)" = "scrubber $version"
+          "$cli" --validate
+          printf 'Contact help@example.com\n' | "$cli" | diff -u <(printf 'Contact **redacted**\n') -
+
+      - name: Install and validate the optimized CLI
+        run: |
+          cargo install --locked --path crates/rust-scrubber-cli --root "$RUNNER_TEMP/install"
+          "$RUNNER_TEMP/install/bin/scrubber" --validate
+
+  msrv:
+    name: Test (MSRV ${{ matrix.rust }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rust: '1.85'
+            packages: -p scrubber -p scrubber-cli
+          - rust: '1.99'
+            packages: -p scrubber-laravel
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: ${{ matrix.rust }}
+
+      - name: Run tests
+        run: cargo test --locked ${{ matrix.packages }} --all-features
+
+  features:
+    name: Feature combinations
+    runs-on: ubuntu-latest
+    env:
+      RUSTFLAGS: -D warnings
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: stable
+
+      - name: Check no default features
+        run: cargo check --locked -p scrubber --no-default-features
+
+      - name: Check json
+        run: cargo check --locked -p scrubber --no-default-features --features json
+
+      - name: Check tracing
+        run: cargo check --locked -p scrubber --no-default-features --features tracing
+
+      - name: Check log
+        run: cargo check --locked -p scrubber --no-default-features --features log
+
+      - name: Check preserve_order
+        run: cargo check --locked -p scrubber --no-default-features --features preserve_order
+
+      - name: Check secrets
+        run: cargo check --locked -p scrubber --no-default-features --features secrets
+
+      - name: Check gitlab
+        run: cargo check --locked -p scrubber --no-default-features --features gitlab
+
+      - name: Check vault
+        run: cargo check --locked -p scrubber --no-default-features --features vault
+
+      - name: Check azure
+        run: cargo check --locked -p scrubber --no-default-features --features azure
+
+      - name: Check gcp
+        run: cargo check --locked -p scrubber --no-default-features --features gcp
+
+      # On its own, so that it can't rely on features the other crates enable.
+      - name: Check the Laravel crate
+        run: cargo check --locked -p scrubber-laravel
+
+  security-audit:
+    name: Security audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: stable
+
+      - name: Install cargo-audit
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+        with:
+          tool: cargo-audit
+
+      # Audits the committed Cargo.lock. This runs as its own job so it checks
+      # the exact dependency tree we ship, independent of the test jobs, which
+      # run on different toolchains and feature sets.
+      - name: Audit locked dependencies
+        run: cargo audit
